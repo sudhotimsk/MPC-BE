@@ -650,6 +650,7 @@
 #define IDC_CHECK13                     10233
 #define IDC_CHECK14                     10234
 #define IDC_CHECK15                     10235
+#define IDC_CHECK16                     10236
 //
 #define IDC_COMBO1                      10241
 #define IDC_COMBO2                      10242
