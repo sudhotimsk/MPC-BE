@@ -97,12 +97,11 @@ BOOL CPPageYoutube::OnInitDialog()
 	m_cbVideoCodec.SetCurSel(s.iYdlVcodec);
 
 	for (const auto& h : g_CommonVideoHeights) {
-		CString str;
 		if (h == 0) {
-			str = ResStr(IDS_AUDIO_ONLY);
-		} else {
-			str.Format(L"%d", h);
+			continue;
 		}
+		CString str;
+		str.Format(L"%d", h);
 		AddStringData(m_cbMaxHeight, str, h);
 	}
 	SelectByItemData(m_cbMaxHeight, s.iYdlMaxHeight);
