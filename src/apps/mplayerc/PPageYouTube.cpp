@@ -66,6 +66,7 @@ void CPPageYoutube::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CHECK5, m_chkHighBitrate);
 	DDX_Control(pDX, IDC_CHECK6, m_chkLoadPlaylist);
 	DDX_Control(pDX, IDC_CHECK7, m_chkIntYtPlaylistParser);
+	DDX_Control(pDX, IDC_CHECK8, m_chkAudioOnly);
 
 	DDX_Control(pDX, IDC_EDIT1,  m_edAceStreamAddress);
 	DDX_Control(pDX, IDC_EDIT2,  m_edTorrServerAddress);
@@ -148,6 +149,7 @@ BOOL CPPageYoutube::OnInitDialog()
 
 	m_chkLoadPlaylist.SetCheck(s.bYdlLoadPlaylist);
 	m_chkIntYtPlaylistParser.SetCheck(s.bYoutubePlaylistParser);
+	m_chkAudioOnly.SetCheck(s.bYdlAudioOnly ? BST_CHECKED : BST_UNCHECKED);
 
 	CorrectCWndWidth(GetDlgItem(IDC_CHECK1));
 
@@ -199,6 +201,7 @@ BOOL CPPageYoutube::OnApply()
 
 	s.iYdlVcodec            = m_cbVideoCodec.GetCurSel();
 	s.iYdlMaxHeight         = GetCurItemData(m_cbMaxHeight);
+	s.bYdlAudioOnly         = !!m_chkAudioOnly.GetCheck();
 	s.bYdlHighFps           = !!m_chkHighFps.GetCheck();
 	s.bYdlHDR               = !!m_chkHdr.GetCheck();
 	s.iYdlAcodec            = m_cbAudioCodec.GetCurSel();
@@ -270,6 +273,7 @@ void CPPageYoutube::OnCheckYDLEnable()
 	m_chkHighBitrate.EnableWindow(bEnable);
 	m_chkLoadPlaylist.EnableWindow(bEnable);
 	m_chkIntYtPlaylistParser.EnableWindow(bEnable);
+	m_chkAudioOnly.EnableWindow(bEnable);
 
 	if (bEnable) {
 		OnCheck60fps();

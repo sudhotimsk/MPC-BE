@@ -953,7 +953,7 @@ bool YT_DLP::SelectStreams()
 
 	const yt_vcodec_type vcodec       = (yt_vcodec_type)s.iYdlVcodec;
 	const yt_acodec_type acodec       = (yt_acodec_type)s.iYdlAcodec;
-	const int            maxHeight    = s.iYdlMaxHeight;
+	const int            maxHeight    = s.bYdlAudioOnly ? 0 : s.iYdlMaxHeight;
 	const bool           bHighFps     = s.bYdlHighFps;
 	const bool           bHDR         = s.bYdlHDR;
 	const bool           bHighBitrate = s.bYdlHighBitrate;

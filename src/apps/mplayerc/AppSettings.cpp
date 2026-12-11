@@ -807,6 +807,7 @@ void CAppSettings::ResetSettings()
 	strLastOpenFilterDir.Empty();
 
 	bYdlEnable       = false;
+	bYdlAudioOnly    = false;
 	strYdlExePath    = DEFAULT_YTDLP_EXE;
 	iYdlVcodec       = YT_DLP::vcodec_vp9;
 	iYdlAcodec       = YT_DLP::acodec_opus;
@@ -1517,6 +1518,11 @@ void CAppSettings::LoadSettings(bool bForce/* = false*/)
 			: YT_DLP::acodec_opus;
 	}
 	profile.ReadInt(IDS_R_ONLINESERVICES, IDS_RS_YDL_MAXHEIGHT, iYdlMaxHeight);
+	bYdlAudioOnly = (iYdlMaxHeight == 0);
+	profile.ReadBool(IDS_R_ONLINESERVICES, L"YDL_AudioOnly", bYdlAudioOnly);
+	if (bYdlAudioOnly && iYdlMaxHeight == 0) {
+		iYdlMaxHeight = 720;
+	}
 	iYdlMaxHeight = discard(iYdlMaxHeight, 720, g_CommonVideoHeights);
 	profile.ReadBool(IDS_R_ONLINESERVICES, IDS_RS_YDL_HIGHFPS, bYdlHighFps);
 	profile.ReadBool(IDS_R_ONLINESERVICES, IDS_RS_YDL_HDR, bYdlHDR);
@@ -2019,6 +2025,7 @@ void CAppSettings::SaveSettings()
 		(iYdlAcodec == YT_DLP::acodec_aac) ? L"AAC"
 		: L"OPUS");
 	profile.WriteInt   (IDS_R_ONLINESERVICES, IDS_RS_YDL_MAXHEIGHT,   iYdlMaxHeight);
+	profile.WriteBool  (IDS_R_ONLINESERVICES, L"YDL_AudioOnly", bYdlAudioOnly);
 	profile.WriteBool  (IDS_R_ONLINESERVICES, IDS_RS_YDL_HIGHFPS,     bYdlHighFps);
 	profile.WriteBool  (IDS_R_ONLINESERVICES, IDS_RS_YDL_HDR,         bYdlHDR);
 	profile.WriteBool  (IDS_R_ONLINESERVICES, IDS_RS_YDL_HIGHBITRATE, bYdlHighBitrate);

@@ -41,6 +41,7 @@ private:
 	CButton   m_chkHighBitrate;
 	CButton   m_chkLoadPlaylist;
 	CButton   m_chkIntYtPlaylistParser;
+	CButton   m_chkAudioOnly;
 
 	CEdit m_edAceStreamAddress;
 	CEdit m_edTorrServerAddress;

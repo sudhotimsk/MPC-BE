@@ -856,6 +856,7 @@ public:
 
 	// yt-dlp
 	bool			bYdlEnable;
+	bool			bYdlAudioOnly;
 	CStringW		strYdlExePath;
 	int				iYdlVcodec;
 	int				iYdlAcodec;
