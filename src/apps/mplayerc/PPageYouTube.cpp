@@ -66,7 +66,7 @@ void CPPageYoutube::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_CHECK5, m_chkHighBitrate);
 	DDX_Control(pDX, IDC_CHECK6, m_chkLoadPlaylist);
 	DDX_Control(pDX, IDC_CHECK7, m_chkIntYtPlaylistParser);
-	DDX_Control(pDX, IDC_CHECK8, m_chkAudioOnly);
+	DDX_Control(pDX, IDC_CHECK16, m_chkAudioOnly);
 
 	DDX_Control(pDX, IDC_EDIT1,  m_edAceStreamAddress);
 	DDX_Control(pDX, IDC_EDIT2,  m_edTorrServerAddress);
@@ -77,7 +77,7 @@ BEGIN_MESSAGE_MAP(CPPageYoutube, CPPageBase)
 	ON_COMMAND(IDC_CHECK3, OnCheck60fps)
 	ON_COMMAND(IDC_CHECK6, OnCheckLoadPlaylist)
 	ON_COMMAND(IDC_CHECK1, OnCheckYDLEnable)
-	ON_COMMAND(IDC_CHECK8, OnCheckAudioOnly)
+	ON_COMMAND(IDC_CHECK16, OnCheckAudioOnly)
 	ON_BN_CLICKED(IDC_BUTTON3, OnBnClickedDefault)
 END_MESSAGE_MAP()
 
