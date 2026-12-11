@@ -96,5 +96,6 @@ public:
 	afx_msg void OnCheck60fps();
 	afx_msg void OnCheckLoadPlaylist();
 	afx_msg void OnCheckYDLEnable();
+	afx_msg void OnCheckAudioOnly();
 	afx_msg void OnBnClickedDefault();
 };

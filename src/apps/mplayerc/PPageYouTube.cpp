@@ -77,6 +77,7 @@ BEGIN_MESSAGE_MAP(CPPageYoutube, CPPageBase)
 	ON_COMMAND(IDC_CHECK3, OnCheck60fps)
 	ON_COMMAND(IDC_CHECK6, OnCheckLoadPlaylist)
 	ON_COMMAND(IDC_CHECK1, OnCheckYDLEnable)
+	ON_COMMAND(IDC_CHECK8, OnCheckAudioOnly)
 	ON_BN_CLICKED(IDC_BUTTON3, OnBnClickedDefault)
 END_MESSAGE_MAP()
 
@@ -256,6 +257,11 @@ void CPPageYoutube::OnCheckLoadPlaylist()
 	SetModified();
 }
 
+void CPPageYoutube::OnCheckAudioOnly()
+{
+	SetModified();
+}
+
 void CPPageYoutube::OnCheckYDLEnable()
 {
 	const BOOL bEnable = m_chkYDLEnable.GetCheck();
@@ -295,6 +301,7 @@ void CPPageYoutube::OnBnClickedDefault()
 	m_chkHighBitrate.SetCheck(BST_UNCHECKED);
 	m_chkLoadPlaylist.SetCheck(BST_UNCHECKED);
 	m_chkIntYtPlaylistParser.SetCheck(BST_UNCHECKED);
+	m_chkAudioOnly.SetCheck(BST_UNCHECKED);
 
 	m_edAceStreamAddress.SetWindowTextW(L"http://127.0.0.1:6878/ace/getstream?id=%s");
 	m_edTorrServerAddress.SetWindowTextW(L"http://127.0.0.1:8090/stream/fname?link=%s&index=1&m3u");
